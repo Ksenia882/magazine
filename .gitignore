@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Visual Studio Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Temporary Word files
+~$*.docx
