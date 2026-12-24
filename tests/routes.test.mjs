@@ -11,7 +11,7 @@ test('Запуск сервера и маршруты подключённых �
   async function call(route, data, user = 'Ксения') {
     const response = await fetch(url + '/' + route + '&user=' + encodeURIComponent(user), {
       headers: { 'X-Plan': '1' }, method: data ? 'POST' : 'GET',
-      body: typeof data === 'string' ? data : JSON.stringify(data)
+      body: !data ? undefined : typeof data === 'string' ? data : JSON.stringify(data)
     })
     return response
   }
