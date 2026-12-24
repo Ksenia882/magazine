@@ -26,7 +26,7 @@ export function application(path = ':memory:') {
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         return res.end(readFileSync(new URL('./index.html', import.meta.url)))
       }
-      if (url.pathname === '/status') return send({ profiles, enabled, teamOrder: 'deadline' })
+      if (url.pathname === '/status') return send({ profiles, enabled, teamOrder: 'deadline', maxFileNameLength: 120 })
       const route = url.pathname.slice(1)
       if (!enabled.includes(route)) {
         res.statusCode = 404
@@ -64,7 +64,13 @@ export function application(path = ':memory:') {
       }
       if (route === 'files') {
         const project = teams.get(user, id)
-        if (method === 'POST') return send(storage.upload(project, user, q.get('name'), bytes))
+        if (method === 'POST') {
+          const name = q.get('name') || ''
+          if (Array.from(name).length > 120) {
+            throw Error('Имя файла длиннее 120 символов')
+          }
+          return send(storage.upload(project, user, name, bytes))
+        }
         if (method === 'GET') {
           if (!q.has('file')) return send(storage.list(project, user))
           const item = storage.read(project, user, Number(q.get('file')))
