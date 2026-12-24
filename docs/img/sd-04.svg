@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="841" viewBox="0 0 900 841">
+  <rect width="900" height="841" fill="white" />
+  <ellipse cx="135.0" cy="22.0" rx="12.0" ry="12.0" fill="white" stroke="#17374a" stroke-width="1.6" />
+  <text x="135.0" y="28.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a" />
+  <line x1="135" y1="34" x2="135" y2="66" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="113" y1="46" x2="157" y2="46" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="135" y1="66" x2="118" y2="87" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="135" y1="66" x2="152" y2="87" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <rect x="45" y="88" width="180" height="27" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="135.0" y="107.62" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">Студент</text>
+  <rect x="639" y="30" width="230" height="54" fill="#e8f7f0" stroke="#096952" stroke-width="1.6" />
+  <text x="754.0" y="63.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">Журнал</text>
+  <line x1="135" y1="119" x2="135" y2="823" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <line x1="754" y1="84" x2="754" y2="823" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <rect x="142" y="135" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="160.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">1. Открыть «Мои проекты»</text>
+  <line x1="135" y1="177" x2="754" y2="177" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <path d="M742 171 L754 177 L742 183" stroke="#17374a" fill="#17374a" stroke-width="2" />
+  <rect x="142" y="196" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="221.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">2. Список личных проектов</text>
+  <line x1="754" y1="238" x2="135" y2="238" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <path d="M147 232 L135 238 L147 244" stroke="#17374a" fill="none" stroke-width="2" />
+  <rect x="142" y="257" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="282.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">3. Создать проект</text>
+  <line x1="135" y1="299" x2="754" y2="299" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <path d="M742 293 L754 299 L742 305" stroke="#17374a" fill="#17374a" stroke-width="2" />
+  <rect x="142" y="318" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="343.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">4. Форма проекта</text>
+  <line x1="754" y1="360" x2="135" y2="360" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <path d="M147 354 L135 360 L147 366" stroke="#17374a" fill="none" stroke-width="2" />
+  <rect x="142" y="379" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="404.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">5. Сохранить название и описание</text>
+  <line x1="135" y1="421" x2="754" y2="421" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <path d="M742 415 L754 421 L742 427" stroke="#17374a" fill="#17374a" stroke-width="2" />
+  <rect x="45" y="440" width="810" height="372" fill="none" stroke="#17374a" stroke-width="1.6" />
+  <text x="450.0" y="632.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a" />
+  <rect x="45" y="440" width="70" height="32" fill="#e8f7f0" stroke="#17374a" stroke-width="1.6" />
+  <text x="80.0" y="462.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">alt</text>
+  <rect x="155" y="443" width="580" height="36" fill="#e8f7f0" stroke="none" stroke-width="1.6" />
+  <text x="445.0" y="467.12" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">[название пустое · A1]</text>
+  <rect x="142" y="501" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="526.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">6. Укажите название. Запись не создана</text>
+  <line x1="754" y1="543" x2="135" y2="543" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <path d="M147 537 L135 543 L147 549" stroke="#17374a" fill="none" stroke-width="2" />
+  <line x1="45" y1="562" x2="855" y2="562" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <rect x="155" y="565" width="580" height="36" fill="#e8f7f0" stroke="none" stroke-width="1.6" />
+  <text x="445.0" y="589.12" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">[название задано, запись не удалась · A3]</text>
+  <rect x="142" y="623" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="648.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">7. Ошибка сохранения. Данные в форме</text>
+  <line x1="754" y1="665" x2="135" y2="665" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <path d="M147 659 L135 665 L147 671" stroke="#17374a" fill="none" stroke-width="2" />
+  <line x1="45" y1="684" x2="855" y2="684" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <rect x="155" y="687" width="580" height="36" fill="#e8f7f0" stroke="none" stroke-width="1.6" />
+  <text x="445.0" y="711.12" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">[название задано, запись успешна]</text>
+  <rect x="142" y="745" width="604" height="39" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="444.0" y="770.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">8. Новый проект в личном списке</text>
+  <line x1="754" y1="787" x2="135" y2="787" stroke="#17374a" stroke-width="1.6" stroke-dasharray="6 5" />
+  <path d="M147 781 L135 787 L147 793" stroke="#17374a" fill="none" stroke-width="2" />
+</svg>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проекты · Журнал</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a34;background:#f6f8f5;font:16px/1.5 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #dae5df}main,header>div{max-width:1120px;padding:0 5%;margin:auto}
+header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,.row{justify-content:space-between}
+header>div{padding-block:20px}strong{font-size:21px;letter-spacing:-.7px}strong:before{content:'✓';background:#184e42;color:#c6eb95;padding:3px 8px;border-radius:10px;margin-right:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.6px}h2{font-size:23px;margin-bottom:12px}h3{font-size:21px;margin:12px 0 6px}
+main{padding-block:42px}small,p,label{color:#526a65}small{font-size:14px}p{white-space:pre-wrap;overflow-wrap:anywhere}
+button,select,input,textarea,.upload{font:inherit;border:1px solid #cedbd4;border-radius:12px;padding:10px 15px;color:inherit;background:white}
+button,.upload,select{cursor:pointer}button:hover,.upload:hover{background:#def1d7}button:focus-visible{outline:3px solid #91bf61}
+.primary{color:white;background:#126048;border-color:#126048;font-weight:600}.primary:hover{background:#103f34}
+nav{margin:27px 0 22px;gap:5px}nav button{background:transparent;border-color:transparent;padding:9px 14px}nav .active{background:#dcefdc;color:#164b3e;font-weight:600}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+article,.empty,section,dialog{background:white;border:1px solid #dfe8e2;border-radius:20px;padding:24px;min-width:0;overflow-wrap:anywhere}
+article{display:flex;flex-direction:column;gap:10px}article footer{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#e8f4eb;color:#126048;font-size:13px;font-weight:600;padding:5px 11px;border-radius:24px}.private{background:#f1edfc;color:#6946a3}
+.empty{padding:42px 7%;background:linear-gradient(115deg,#e1f4dd,#ecf4ec);position:relative;overflow:hidden}
+.empty:after{content:'✓';font:bold 210px system-ui;position:absolute;right:4%;top:-50px;color:#c2e6c6;transform:rotate(12deg)}
+.empty p,.empty h2,.empty button{position:relative;z-index:1;max-width:460px}.empty button{margin-top:20px}
+dialog{max-width:min(94%,500px);width:100%;color:inherit}dialog::backdrop{background:#0b302966}form,label{display:grid;gap:7px}form{gap:16px}input,textarea{width:100%;min-width:0}input[type=checkbox]{width:auto}label:has([type=checkbox]){display:inline-block;margin-right:12px}
+section{margin-top:20px}section .row{padding-block:12px;border-bottom:1px solid #e6ede8}section h3{margin-top:22px}
+#notice{color:#9e3328;margin:10px 0}#profile{font-size:15px}#panel{scroll-margin:20px}
+@media(max-width:550px){main{padding-block:24px}header>div{gap:6px}strong{font-size:17px}nav button{padding:8px;font-size:14px}article,section{padding:18px}.empty:after{display:none}.hint{display:none}}
+</style>
+<header><div><strong>Журнал</strong><div><small class="hint">Демо-профиль　</small><select id="profile" aria-label="Демо-профиль"></select></div></div></header>
+<main>
+<div class="row"><div><h1>Мои проекты</h1><p>Личные планы и работа в команде</p></div><button class="primary" id="create">＋ Создать проект</button></div>
+<nav id="tabs"></nav>
+<p id="notice" role="alert"></p>
+<div id="cards"></div>
+<div id="panel"></div>
+</main>
+<dialog id="modal"><form id="form">
+<div class="row"><h2 id="heading">Новый проект</h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+<label>Тип проекта<select id="kind"><option value="personal">Личный</option><option value="team">Командный</option></select></label>
+<label>Название<input id="title" required maxlength="100" placeholder="Например, курсовая работа"></label>
+<label>Описание<textarea id="description" rows="3" maxlength="1500" placeholder="Что нужно сделать"></textarea></label>
+<div id="extra"><label>Срок сдачи<input id="deadline" type="date"></label><p>Добавить в команду</p><div id="people"></div></div>
+<p role="alert" id="warning"></p><button class="primary">Сохранить</button>
+</form></dialog>
+<script type="module">
+const $ = id => document.getElementById(id)
+const profile = $('profile'), modal = $('modal'), kind = $('kind')
+let filter = 'Все', editing, selected, version = 0
+const { profiles } = await (await fetch('/status')).json()
+for (const name of profiles) profile.add(new Option(name, name))
+function add(parent, tag, text, cls = '') {
+  const item = document.createElement(tag)
+  item.textContent = text
+  item.className = cls
+  parent.append(item)
+  return item
+}
+function button(parent, text, action, cls) {
+  add(parent, 'button', text, cls).onclick = action
+}
+async function request(path, method = 'GET', data, params = {}) {
+  const body = data instanceof File ? data : JSON.stringify(data)
+  const response = await fetch('/' + path + '?' + new URLSearchParams({ user: profile.value, ...params }),
+    { method, headers: { 'X-Plan': '1' }, body })
+  if (!response.ok) throw Error((await response.json()).error)
+  return params.file ? response.blob() : response.json()
+}
+function sync() {
+  $('extra').hidden = kind.value !== 'team'
+  $('deadline').required = !$('extra').hidden
+}
+function openForm(project) {
+  editing = project?.id
+  $('form').reset()
+  $('heading').textContent = editing ? 'Изменить проект' : 'Новый проект'
+  kind.value = !editing && filter === 'Командные' ? 'team' : 'personal'
+  kind.disabled = !!editing
+  $('title').value = project?.title || ''
+  $('description').value = project?.description || ''
+  $('warning').textContent = ''
+  $('people').replaceChildren()
+  for (const name of profiles.filter(p => p !== profile.value)) {
+    const label = add($('people'), 'label', '')
+    const input = add(label, 'input', '')
+    input.type = 'checkbox'
+    input.value = name
+    label.append(' ' + name)
+  }
+  sync()
+  modal.showModal()
+  $('title').focus()
+}
+kind.onchange = sync
+$('create').onclick = () => openForm()
+$('close').onclick = () => modal.close()
+$('form').onsubmit = async event => {
+  event.preventDefault()
+  const data = { title: $('title').value, description: $('description').value }
+  if (kind.value === 'team') {
+    data.deadline = $('deadline').value
+    data.members = Array.from(document.querySelectorAll('input:checked'), el => el.value)
+  }
+  const submit = $('form').querySelector('.primary')
+  submit.disabled = true
+  try {
+    const p = await request(kind.value, editing ? 'PUT' : 'POST', data, editing ? { id: editing } : {})
+    modal.close()
+    selected = p.members ? p.id : null
+    filter = p.members ? 'Командные' : 'Личные'
+    await render()
+  } catch (e) { $('warning').textContent = e.message }
+  finally { submit.disabled = false }
+}
+function error(e) { $('notice').textContent = e.message }
+async function showFiles(p, current) {
+  const id = p.id
+  const files = await request('files', 'GET', undefined, { id })
+  if (current !== version) return
+  const section = add($('panel'), 'section', '')
+  const header = add(section, 'div', '', 'row')
+  add(header, 'h2', p.title)
+  button(header, 'Закрыть', () => { selected = null; render() })
+  add(section, 'p', 'Команда · ' + p.members.join(', '))
+  add(section, 'h3', 'Файлы')
+  const input = add(section, 'input', '')
+  input.type = 'file'
+  input.hidden = true
+  button(section, 'Загрузить файл', () => input.click(), 'primary')
+  add(section, 'p', 'PDF, PNG, JPG, TXT, DOCX, XLSX, PPTX до 50 МиБ')
+  input.onchange = async () => {
+    const file = input.files[0]
+    if (!file) return
+    try {
+      if (file.size > 52428800) throw Error('Размер превышает 50 МиБ')
+      await request('files', 'POST', file, { id, name: file.name })
+      await render()
+    } catch (e) { input.value = ''; error(e); $('notice').scrollIntoView() }
+  }
+  for (const file of files) {
+    const row = add(section, 'div', '', 'row')
+    add(row, 'span', file.name + ' · ' + file.size.toLocaleString('ru') + ' Б')
+    async function read(preview) {
+      try {
+        const data = await request('files', 'GET', undefined, { id, file: file.id })
+        const ext = file.name.split('.').pop().toLowerCase()
+        const type = { pdf:'application/pdf', txt:'text/plain;charset=utf-8', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png' }[ext]
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(data.slice(0, data.size, type))
+        if (preview) { link.target = '_blank'; link.rel = 'noopener' }
+        else link.download = file.name
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+      } catch (e) { error(e) }
+    }
+    const actions = add(row, 'div', '')
+    if (/\.(pdf|txt|png|jpe?g)$/i.test(file.name)) button(actions, 'Просмотр', () => read(true))
+    button(actions, 'Скачать', () => read(false))
+  }
+  add(section, 'h3', 'Чат проекта')
+  if (!files.length) add(section, 'p', 'Здесь появятся сообщения о новых файлах.')
+  for (const file of files) add(section, 'p', file.message)
+  section.scrollIntoView({ block: 'nearest' })
+}
+async function render() {
+  const current = ++version
+  $('notice').textContent = ''
+  $('panel').replaceChildren()
+  $('cards').replaceChildren()
+  try {
+    const [mine, teams] = await Promise.all([request('personal'), request('team')])
+    if (version !== current) return
+    const groups = { Все: [...mine, ...teams], Личные: mine, Командные: teams }
+    $('tabs').replaceChildren()
+    for (const [name, items] of Object.entries(groups)) {
+      button($('tabs'), name + ' · ' + items.length, () => {
+        filter = name; selected = null; render()
+      }, filter === name ? 'active' : '')
+    }
+    if (!groups[filter].length) {
+      const empty = add($('cards'), 'div', '', 'empty')
+      add(empty, 'h2', 'С чего начнём?')
+      add(empty, 'p', 'Соберите материалы для курсовой или создайте общий проект для своей группы.')
+      button(empty, 'Создать проект', () => openForm())
+    }
+    for (const p of groups[filter]) {
+      const card = add($('cards'), 'article', '')
+      const top = add(card, 'div', '', 'row')
+      add(top, 'span', p.members ? 'Командный' : 'Личный', p.members ? 'tag' : 'tag private')
+      if (p.members) add(top, 'small', 'До ' + p.deadline.split('-').reverse().join('.'))
+      add(card, 'h3', p.title)
+      add(card, 'p', p.description)
+      const footer = add(card, 'footer', '')
+      if (p.members) {
+        footer.before(add(card, 'small', 'Руководитель · ' + p.owner))
+        button(footer, 'Файлы и чат', () => { selected = p.id; render() })
+      } else {
+        button(footer, 'Изменить', () => openForm(p))
+        button(footer, 'Удалить', async () => {
+          if (!confirm('Удалить «' + p.title + '»?')) return
+          try { await request('personal', 'DELETE', { confirmed: true }, { id: p.id }); render() }
+          catch (e) { error(e) }
+        })
+      }
+    }
+    const active = teams.find(p => p.id === selected)
+    if (active) await showFiles(active, current)
+  } catch (e) { error(e) }
+}
+profile.onchange = () => { filter = 'Все'; selected = null; render() }
+render()
+</script>
+</html>

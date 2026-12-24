@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1210" viewBox="0 0 900 1210">
+  <rect width="900" height="1210" fill="white" />
+  <rect x="219" y="10" width="462" height="1190" fill="white" stroke="#17374a" stroke-width="1.6" />
+  <text x="450.0" y="611.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a" />
+  <rect x="220" y="11" width="460" height="45" fill="#e8f7f0" stroke="none" stroke-width="1.6" />
+  <text x="450.0" y="39.96" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a">Журнал</text>
+  <ellipse cx="97.0" cy="504.0" rx="12.0" ry="12.0" fill="white" stroke="#17374a" stroke-width="1.6" />
+  <text x="97.0" y="510.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a" />
+  <line x1="97" y1="516" x2="97" y2="548" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="75" y1="528" x2="119" y2="528" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="97" y1="548" x2="80" y2="569" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="97" y1="548" x2="114" y2="569" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <rect x="7" y="570" width="180" height="27" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="97.0" y="589.62" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">Студент</text>
+  <ellipse cx="795.0" cy="504.0" rx="12.0" ry="12.0" fill="white" stroke="#17374a" stroke-width="1.6" />
+  <text x="795.0" y="510.46" text-anchor="middle" font-family="Arial" font-size="19" fill="#17374a" />
+  <line x1="795" y1="516" x2="795" y2="548" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="773" y1="528" x2="817" y2="528" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="795" y1="548" x2="778" y2="569" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="795" y1="548" x2="812" y2="569" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <rect x="705" y="570" width="180" height="27" fill="none" stroke="none" stroke-width="1.6" />
+  <text x="795.0" y="589.62" text-anchor="middle" font-family="Arial" font-size="18" fill="#17374a">Администратор</text>
+  <line x1="120" y1="528" x2="249" y2="105" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <line x1="773" y1="528" x2="651" y2="105" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="105.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="91.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-01</text>
+  <text x="450.0" y="110.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Регистрация и авторизация</text>
+  <text x="450.0" y="129.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">пользователя</text>
+  <line x1="120" y1="528" x2="249" y2="200" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="200.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="186.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-02</text>
+  <text x="450.0" y="205.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Создание и управление личными</text>
+  <text x="450.0" y="224.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">задачами</text>
+  <line x1="120" y1="528" x2="249" y2="295" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="295.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="291.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-03</text>
+  <text x="450.0" y="310.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Управление личным расписанием</text>
+  <line x1="120" y1="528" x2="249" y2="390" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="390.0" rx="201.0" ry="43.0" fill="#e8f7f0" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="386.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-04</text>
+  <text x="450.0" y="405.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Создание личного проекта</text>
+  <line x1="120" y1="528" x2="249" y2="485" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="485.0" rx="201.0" ry="43.0" fill="#e8f7f0" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="481.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-05</text>
+  <text x="450.0" y="500.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Создание командного проекта</text>
+  <line x1="120" y1="528" x2="249" y2="580" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="580.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="576.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-06</text>
+  <text x="450.0" y="595.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Приглашение участника в проект</text>
+  <line x1="120" y1="528" x2="249" y2="675" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="675.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="661.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-07</text>
+  <text x="450.0" y="680.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Распределение задач между</text>
+  <text x="450.0" y="699.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">участниками проекта</text>
+  <line x1="120" y1="528" x2="249" y2="770" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="770.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="756.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-08</text>
+  <text x="450.0" y="775.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Просмотр плана командного</text>
+  <text x="450.0" y="794.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">проекта</text>
+  <line x1="120" y1="528" x2="249" y2="865" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="865.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="851.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-09</text>
+  <text x="450.0" y="870.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Обмен сообщениями в командном</text>
+  <text x="450.0" y="889.78" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">чате</text>
+  <line x1="120" y1="528" x2="249" y2="960" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="960.0" rx="201.0" ry="43.0" fill="#e8f7f0" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="956.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-10</text>
+  <text x="450.0" y="975.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Обмен файлами в проекте</text>
+  <line x1="120" y1="528" x2="249" y2="1055" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="1055.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="1051.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-11</text>
+  <text x="450.0" y="1070.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Настройка напоминаний</text>
+  <line x1="773" y1="528" x2="651" y2="1150" stroke="#17374a" stroke-width="1.6" stroke-dasharray="none" />
+  <ellipse cx="450.0" cy="1150.0" rx="201.0" ry="43.0" fill="#f7fafb" stroke="#096952" stroke-width="1.6" />
+  <text x="450.0" y="1146.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">UC-12</text>
+  <text x="450.0" y="1165.28" text-anchor="middle" font-family="Arial" font-size="17" fill="#17374a">Управление пользователями</text>
+</svg>

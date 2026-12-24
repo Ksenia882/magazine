@@ -1,0 +1,154 @@
+<mxfile>
+  <diagram name="Журнал">
+    <mxGraphModel pageWidth="900" pageHeight="841">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="" style="ellipse;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=white;strokeColor=#17374a;" vertex="1">
+          <mxGeometry x="123" y="10" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="" style="endArrow=none;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="34" as="sourcePoint" />
+            <mxPoint x="135" y="66" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4" parent="1" value="" style="endArrow=none;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="113" y="46" as="sourcePoint" />
+            <mxPoint x="157" y="46" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" parent="1" value="" style="endArrow=none;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="66" as="sourcePoint" />
+            <mxPoint x="118" y="87" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6" parent="1" value="" style="endArrow=none;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="66" as="sourcePoint" />
+            <mxPoint x="152" y="87" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" parent="1" value="Студент" style="rounded=0;whiteSpace=wrap;fontSize=18;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="45" y="88" width="180" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" value="Журнал" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=#e8f7f0;strokeColor=#096952;" vertex="1">
+          <mxGeometry x="639" y="30" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" value="" style="endArrow=none;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="119" as="sourcePoint" />
+            <mxPoint x="135" y="823" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" parent="1" value="" style="endArrow=none;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="84" as="sourcePoint" />
+            <mxPoint x="754" y="823" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" parent="1" value="1. Открыть «Мои проекты»" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="135" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" value="" style="endArrow=block;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="177" as="sourcePoint" />
+            <mxPoint x="754" y="177" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" parent="1" value="2. Список личных проектов" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="196" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" value="" style="endArrow=open;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="238" as="sourcePoint" />
+            <mxPoint x="135" y="238" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" parent="1" value="3. Создать проект" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="257" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" value="" style="endArrow=block;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="299" as="sourcePoint" />
+            <mxPoint x="754" y="299" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" parent="1" value="4. Форма проекта" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="318" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" value="" style="endArrow=open;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="360" as="sourcePoint" />
+            <mxPoint x="135" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" value="5. Сохранить название и описание" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="379" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" value="" style="endArrow=block;dashed=0;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="421" as="sourcePoint" />
+            <mxPoint x="754" y="421" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" parent="1" value="" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=#17374a;" vertex="1">
+          <mxGeometry x="45" y="440" width="810" height="372" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="alt" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=#e8f7f0;strokeColor=#17374a;" vertex="1">
+          <mxGeometry x="45" y="440" width="70" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" value="[название пустое · A1]" style="rounded=0;whiteSpace=wrap;fontSize=18;fontColor=#17374a;fillColor=#e8f7f0;strokeColor=none;" vertex="1">
+          <mxGeometry x="155" y="443" width="580" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" value="6. Укажите название. Запись не создана" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="501" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" value="" style="endArrow=open;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="543" as="sourcePoint" />
+            <mxPoint x="135" y="543" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" value="" style="endArrow=none;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="562" as="sourcePoint" />
+            <mxPoint x="855" y="562" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" parent="1" value="[название задано, запись не удалась · A3]" style="rounded=0;whiteSpace=wrap;fontSize=18;fontColor=#17374a;fillColor=#e8f7f0;strokeColor=none;" vertex="1">
+          <mxGeometry x="155" y="565" width="580" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" value="7. Ошибка сохранения. Данные в форме" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="623" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" value="" style="endArrow=open;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="665" as="sourcePoint" />
+            <mxPoint x="135" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" parent="1" value="" style="endArrow=none;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="684" as="sourcePoint" />
+            <mxPoint x="855" y="684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" parent="1" value="[название задано, запись успешна]" style="rounded=0;whiteSpace=wrap;fontSize=18;fontColor=#17374a;fillColor=#e8f7f0;strokeColor=none;" vertex="1">
+          <mxGeometry x="155" y="687" width="580" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" value="8. Новый проект в личном списке" style="rounded=0;whiteSpace=wrap;fontSize=19;fontColor=#17374a;fillColor=none;strokeColor=none;" vertex="1">
+          <mxGeometry x="142" y="745" width="604" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" value="" style="endArrow=open;dashed=1;strokeColor=#17374a;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="754" y="787" as="sourcePoint" />
+            <mxPoint x="135" y="787" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
