@@ -7,7 +7,7 @@ import { team } from '../../modules/team/index.mjs'
 import { files } from '../../modules/files/index.mjs'
 
 const profiles = ['Ксения', 'Виктория', 'Олеся']
-const enabled = []
+const enabled = ['files']
 
 export function application(path = ':memory:') {
   const db = new DatabaseSync(path)
