@@ -26,7 +26,7 @@ export function application(path = ':memory:') {
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         return res.end(readFileSync(new URL('./index.html', import.meta.url)))
       }
-      if (url.pathname === '/status') return send({ profiles, enabled })
+      if (url.pathname === '/status') return send({ profiles, enabled, teamOrder: 'deadline' })
       const route = url.pathname.slice(1)
       if (!enabled.includes(route)) {
         res.statusCode = 404
@@ -52,7 +52,11 @@ export function application(path = ':memory:') {
         if (method === 'DELETE') return send(mine.remove(user, id, data.confirmed))
       }
       if (route === 'team') {
-        if (method === 'GET') return send(teams.list(user))
+        if (method === 'GET') {
+          const projects = teams.list(user)
+          projects.sort((a, b) => a.deadline.localeCompare(b.deadline))
+          return send(projects)
+        }
         if (method === 'POST') {
           if (data.members?.some(person => !profiles.includes(person))) throw Error('Неизвестный участник')
           return send(teams.create(user, data))
