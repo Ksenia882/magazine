@@ -26,7 +26,7 @@ export function application(path = ':memory:') {
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         return res.end(readFileSync(new URL('./index.html', import.meta.url)))
       }
-      if (url.pathname === '/status') return send({ profiles, enabled })
+      if (url.pathname === '/status') return send({ profiles, enabled, teamOrder: 'deadline', maxFileNameLength: 120 })
       const route = url.pathname.slice(1)
       if (!enabled.includes(route)) {
         res.statusCode = 404
@@ -46,13 +46,21 @@ export function application(path = ':memory:') {
       const data = route !== 'files' && length ? JSON.parse(bytes.toString()) : {}
       const method = req.method
       if (route === 'personal') {
-        if (method === 'GET') return send(mine.list(user))
+        if (method === 'GET') {
+          const projects = mine.list(user)
+          projects.sort((a, b) => a.title.localeCompare(b.title, 'ru'))
+          return send(projects)
+        }
         if (method === 'POST') return send(mine.create(user, data))
         if (method === 'PUT') return send(mine.update(user, id, data))
         if (method === 'DELETE') return send(mine.remove(user, id, data.confirmed))
       }
       if (route === 'team') {
-        if (method === 'GET') return send(teams.list(user))
+        if (method === 'GET') {
+          const projects = teams.list(user)
+          projects.sort((a, b) => a.deadline.localeCompare(b.deadline))
+          return send(projects)
+        }
         if (method === 'POST') {
           if (data.members?.some(person => !profiles.includes(person))) throw Error('Неизвестный участник')
           return send(teams.create(user, data))
@@ -60,7 +68,13 @@ export function application(path = ':memory:') {
       }
       if (route === 'files') {
         const project = teams.get(user, id)
-        if (method === 'POST') return send(storage.upload(project, user, q.get('name'), bytes))
+        if (method === 'POST') {
+          const name = q.get('name') || ''
+          if (Array.from(name).length > 120) {
+            throw Error('Имя файла длиннее 120 символов')
+          }
+          return send(storage.upload(project, user, name, bytes))
+        }
         if (method === 'GET') {
           if (!q.has('file')) return send(storage.list(project, user))
           const item = storage.read(project, user, Number(q.get('file')))
