@@ -1,0 +1,11 @@
+.DS_Store
+~$*
+*.tmp
+*.log
+.env*
+.idea/
+.vscode/
+node_modules/
+coverage/
+*.sqlite*
+data/
