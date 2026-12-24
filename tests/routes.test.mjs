@@ -8,6 +8,7 @@ test('Запуск сервера и маршруты подключённых �
   t.after(() => app.close())
   const url = 'http://127.0.0.1:' + app.address().port
   const { enabled } = await (await fetch(url + '/status')).json()
+  assert.deepEqual(enabled, ["personal", "team", "files"])
   async function call(route, data, user = 'Ксения') {
     const response = await fetch(url + '/' + route + '&user=' + encodeURIComponent(user), {
       headers: { 'X-Plan': '1' }, method: data ? 'POST' : 'GET',
