@@ -18,6 +18,10 @@ test('Запуск сервера и маршруты подключённых �
   }
   if (enabled.includes('personal')) {
     assert.equal((await (await call('personal?', { title: 'Курс' })).json()).title, 'Курс')
+    await call('personal?', { title: 'Алгебра' })
+    await call('personal?', { title: 'Язык' })
+    const projects = await (await call('personal?')).json()
+    assert.deepEqual(projects.map(project => project.title), ['Алгебра', 'Курс', 'Язык'])
     assert.deepEqual(await (await call('personal?', null, 'Олеся')).json(), [])
   }
   if (enabled.includes('team')) {

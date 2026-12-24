@@ -46,7 +46,11 @@ export function application(path = ':memory:') {
       const data = route !== 'files' && length ? JSON.parse(bytes.toString()) : {}
       const method = req.method
       if (route === 'personal') {
-        if (method === 'GET') return send(mine.list(user))
+        if (method === 'GET') {
+          const projects = mine.list(user)
+          projects.sort((a, b) => a.title.localeCompare(b.title, 'ru'))
+          return send(projects)
+        }
         if (method === 'POST') return send(mine.create(user, data))
         if (method === 'PUT') return send(mine.update(user, id, data))
         if (method === 'DELETE') return send(mine.remove(user, id, data.confirmed))
